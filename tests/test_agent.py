@@ -270,5 +270,5 @@ def test_model_cannot_touch_another_members_ticket():
     concierge.loop.client = ScriptedClient([
         [("update_ticket", {"ticket_id": "T-001", "status": "cancelled", "note": "x"})], [],
     ])
-    world.member_says("G-104", "hello")
-    assert status(concierge) == ["awaiting_approval"]
+    world.member_says("G-104", "Please book Mirabelle for Sunday lunch, 1 pm, 6 of us")
+    assert concierge.tickets()[0]["status"] == "awaiting_approval"

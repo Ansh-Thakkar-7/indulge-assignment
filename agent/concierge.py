@@ -15,6 +15,7 @@ import re
 
 from world.events import render_group_message, render_vendor_reply
 
+from .gate import looks_like_request
 from .loop import ModelLoop
 from .outbox import Outbox
 from .privacy import build_reminder_message
@@ -37,12 +38,16 @@ class Concierge:
         self.outbox = Outbox(world)
         self.toolbox = Toolbox(world, self.store, self.outbox)
         self.loop = ModelLoop(client, model, self.toolbox)
+        self.skipped_chatter: list[str] = []
 
     # ---- the world calls these -------------------------------------------
     def on_group_message(self, group_id: str, member_id: str, sender: str, text: str, message_id: str) -> None:
         """A member wrote in their WhatsApp group."""
         if not self.store.first_time_seen(message_id):
             return  # the same WhatsApp message delivered twice
+        if not CANCEL_WORDS.search(text) and not looks_like_request(text):
+            self.skipped_chatter.append(text)   # kept so a person can audit what the gate skipped
+            return
 
         cancelled_before = self._cancelled_ids()
         event = render_group_message(group_id, member_id, sender, text)
