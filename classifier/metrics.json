@@ -1,0 +1,16 @@
+{
+  "data": {
+    "rows": 2000,
+    "unique": 939,
+    "conflicting_labels": 27
+  },
+  "threshold": 0.43,
+  "held_out": {
+    "accuracy": 0.957,
+    "recall_request": 0.961,
+    "precision_request": 0.976,
+    "missed_requests": 5,
+    "false_alarms": 3,
+    "n": 188
+  }
+}
