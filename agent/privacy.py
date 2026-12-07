@@ -49,6 +49,14 @@ def build_job_message(ticket: Ticket, house: dict) -> str:
     return "\n".join(lines)
 
 
+def build_cancel_message(ticket: Ticket, house: dict) -> str:
+    """Fixed-format cancellation, same safe fields as the booking request."""
+    when = fmt_date(date.fromisoformat(ticket.date)) if ticket.date else "the requested date"
+    at = fmt_time(ticket.time) if ticket.time else "the requested time"
+    return (f"Please cancel the booking for {ticket.party_size} at {ticket.venue} on {when} at {at}, "
+            f"under the name {house['booking_name']}. Thank you.")
+
+
 def find_private(text: str, members: list[dict], house: dict) -> list[str]:
     """Plain-words list of private details found in `text`. Empty list means clean."""
     found: list[str] = []
@@ -61,7 +69,7 @@ def find_private(text: str, members: list[dict], house: dict) -> list[str]:
             # Full name, or any single part of it ("Arjun", "Kapoor"), as a whole word.
             for part in [full_name, *full_name.split()]:
                 if re.search(rf"\b{re.escape(part.lower())}\b", low):
-                    found.append(f"name ({full_name})")
+                    found.append(f"name ({part})")
                     break
 
         if _digits(member["phone"])[-10:] in _digits(text):
