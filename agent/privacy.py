@@ -57,6 +57,12 @@ def build_cancel_message(ticket: Ticket, house: dict) -> str:
             f"under the name {house['booking_name']}. Thank you.")
 
 
+def build_reminder_message(ticket: Ticket, house: dict) -> str:
+    """The one polite chaser we send to a silent vendor."""
+    return (f"Hello, any update on the table for {ticket.party_size} at {ticket.venue}, "
+            f"under the name {house['booking_name']}? Thank you.")
+
+
 def find_private(text: str, members: list[dict], house: dict) -> list[str]:
     """Plain-words list of private details found in `text`. Empty list means clean."""
     found: list[str] = []

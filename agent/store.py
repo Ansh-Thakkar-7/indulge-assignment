@@ -26,6 +26,7 @@ class Ticket:
     status: str = "open"
     vendor_id: str | None = None
     sent_at: datetime | None = None       # when the first job message left
+    last_reply_at: datetime | None = None # when the vendor last wrote to us
     reminded_at: datetime | None = None   # when we chased a silent vendor (once)
     notes: list[str] = field(default_factory=list)
 
